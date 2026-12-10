@@ -1,0 +1,13 @@
+model,metric,n_drugs,spearman_with_similarity
+MLP,Pearson,312,0.2038186146701369
+MLP,Precision@20,312,0.2257458635847713
+MLP,MSE_gain_vs_mean,312,0.14612719028840113
+Ridge,Pearson,312,0.2518073823239431
+Ridge,Precision@20,312,0.2543295419086705
+Ridge,MSE_gain_vs_mean,312,0.21749455407499768
+StructureNN,Pearson,312,0.3479344688938087
+StructureNN,Precision@20,312,0.3702993509470459
+StructureNN,MSE_gain_vs_mean,312,0.27287968858151
+TrainMean,Pearson,312,0.1304359636626088
+TrainMean,Precision@20,312,0.08052622363457655
+TrainMean,MSE_gain_vs_mean,312,

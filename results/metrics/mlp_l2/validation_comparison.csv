@@ -1,0 +1,5 @@
+l2_strength,best_epoch,epochs_run,val_MSE,model_path,val_MSE_improvement
+0.0,11,21,1.5313347339630128,/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.pt,0.0
+1e-05,11,21,1.5456381585862902,/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_1e-05.pt,-0.014303424623277383
+0.0001,19,29,1.5479078451792398,/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.0001.pt,-0.016573111216227066
+0.001,48,50,1.5283012602064345,/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.001.pt,0.0030334737565782532

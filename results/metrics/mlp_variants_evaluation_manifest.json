@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-10",
+  "device": "cpu",
+  "threads": 2,
+  "operation": "只恢复已选定参数并评估；没有优化器、反向传播或测试集调参",
+  "model_sha256": {
+    "results/models/mlp_best.pt": "175e6d2a9f1f8af97cd8144e8ff14fe38aa677d9376b31e630f463a9166bd50a",
+    "results/models/mlp_l2/lambda_0.001.pt": "2f96d44db8218549537fccf93afe94d74125283ef1b7a6b9963eef4662e8a0da",
+    "results/models/mlp_drug_weighted_best.pt": "d144b6541cd5b5ad6d0361dbefdd27cb2e156ffdcbe268e0d745d80dbb8790bd"
+  },
+  "input_sha256": {
+    "data/processed/X_train.npy": "f4c6b906bb15d2847b6c26227edd842fe79e33ebd4da0fe7457820352b3acf16",
+    "data/processed/Y_train.npy": "c415c1ab1295f9ea1725bc67faf3a270ae259fc522d53e08f09e370d73c23092",
+    "data/processed/samples_train.tsv": "38f3cdf942c000dccf1661bab44aee44422977c549e32e4af73460a0307ee57f",
+    "data/processed/X_val.npy": "3661dfbbbfad35b950a93d8ef604cab93944e5e7e3ebcf305976848c685b9af0",
+    "data/processed/Y_val.npy": "4ad963d6bb086d882efb493762f742d065ab7742bfbd88d9fc1c73cb82fd62b8",
+    "data/processed/samples_val.tsv": "312c5e099f9a6667f99f5f0f40a61bb5da3eff381f908db0154f36f69b4dbe4a",
+    "data/processed/X_test.npy": "f7991b0dbbd6d58ee8f77e632e7d7c52269cd5e39ccdf28ed7118465a46e1425",
+    "data/processed/Y_test.npy": "14e4eb250e15423ca1b73227d919df5d5d8f57fc60dca1c584fe191a7662cf27",
+    "data/processed/samples_test.tsv": "96e590c9ceca1dc8885dae2877870baf23c44522a545a947d940b7131426fdd2",
+    "results/metrics/mlp_l2/validation_comparison.csv": "629f1c55f9ac6ba8bcaf27688c3f0132468846697388d512ca2108e720e0a257",
+    "results/metrics/mlp_training_history.csv": "64c2f89b8336fc83944637af7c153d5da4d3fcf8ba7d72ad0078e342a99ee3b8",
+    "results/metrics/mlp_l2/lambda_0.001_history.csv": "c10394602eca6cef95bb72a01a7e3526e399fc01f62042c4f54af8fe987a41e7",
+    "results/metrics/mlp_drug_weighted_training_history.csv": "1f06b84e4a59643f8402c25cb23ddb93c5074c7a0de83e10b568ec8c82157d67",
+    "results/metrics/test_metrics.csv": "73902d14ad7b46d269fe691bcb97e235e3cd77c259c95c77113d956e218fb612",
+    "results/metrics/test_top20_summary.csv": "13a3bad9344d0af926a363a4ee262b79e2cb80311e03ff3711e63e72fae2efc9",
+    "results/metrics/mlp_drug_weighted_test_mse_comparison.csv": "e9c2656aab52c44b0887942c1983d5d2803e23dc737da714b53e47f0e30fa094"
+  },
+  "source_sha256": {
+    "src/evaluate_mlp_variants.py": "2ccd2302742e8fd938abfa85a9c8abee4effa9d077916bad06077d7148d39b27",
+    "src/evaluation_metrics.py": "ed138e893f6a0ecd27c644fe3a3acd30693ffbb5dbf011cad3c8befa6d7c65a1"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "torch": "2.6.0+cu124"
+  },
+  "n_test_signatures": 365,
+  "n_test_structures": 312,
+  "checks": {
+    "MLP": {
+      "best_epoch": 11,
+      "recomputed_val_MSE": 1.5313347391045453,
+      "historical_metrics_match_atol": 1e-06
+    },
+    "MLP_L2": {
+      "best_epoch": 48,
+      "recomputed_val_MSE": 1.528301254635989,
+      "historical_metrics_match_atol": 1e-06
+    },
+    "MLP_DrugWeighted": {
+      "best_epoch": 10,
+      "recomputed_val_MSE": 1.5257157669388957,
+      "historical_metrics_match_atol": 1e-06
+    }
+  },
+  "aggregations": {
+    "signature_mean": "365条签名等权",
+    "drug_mean": "同药物签名先平均，再对312种结构等权平均"
+  },
+  "top20": "真实与预测按绝对值取前20；并列时按固定基因列顺序；方向准确率在真实前20基因上计算"
+}

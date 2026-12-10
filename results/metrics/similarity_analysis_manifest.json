@@ -1,0 +1,32 @@
+{
+  "split": "test",
+  "models": [
+    "TrainMean",
+    "Ridge",
+    "MLP",
+    "StructureNN"
+  ],
+  "bin_edges": [
+    0.0,
+    0.3,
+    0.5,
+    0.7,
+    1.0
+  ],
+  "bin_closed": "right; zero included",
+  "aggregation": "signatures within structure, then structures within bin",
+  "fit_or_tuning": false,
+  "n_test_structures": 312,
+  "input_sha256": {
+    "results/models/ridge_alpha_100.joblib": "6f741640912e53c0ae89359f3b87cab7c3e6dfa0d5214beb24020e734fcdb5bb",
+    "results/models/mlp_best.pt": "175e6d2a9f1f8af97cd8144e8ff14fe38aa677d9376b31e630f463a9166bd50a",
+    "results/models/structure_nn_reference.npz": "c6c86d6eca345d933aabb77b77e26b7996bb4e3f6144526b71aa22dce26ace26",
+    "results/metrics/structure_nn_manifest.json": "73d5bb17b4201219117fecec658bcae1dd62fb2ea5ce973aa9dabd20a7397039",
+    "results/metrics/structure_nn_test_neighbors.tsv": "16ec8ba1bdd6e5b6c37b84abf50dadc8d4897670a7002770f89db97e855cc6a3",
+    "results/predictions/structure_nn_test.npy": "ae1a345fb9161b90193b70d7061dea98249eab61e5779a2b46ad2e1c457f4051"
+  },
+  "source_sha256": {
+    "src/analyze_similarity.py": "7f04eb686687d5c6a2a4f2b23440357010190ba2447ebdba347b89716b80aae8",
+    "src/evaluation_metrics.py": "ed138e893f6a0ecd27c644fe3a3acd30693ffbb5dbf011cad3c8befa6d7c65a1"
+  }
+}

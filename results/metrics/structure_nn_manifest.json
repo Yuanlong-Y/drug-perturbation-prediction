@@ -1,0 +1,53 @@
+{
+  "model": "StructureNN",
+  "k": 1,
+  "distance": "binary Tanimoto similarity",
+  "reference": "training structures only; equal mean of Level 5 signatures within structure",
+  "tie_rule": "first rdkit_smiles in lexical order; independent of query labels",
+  "ranking_tie_rule": "stable gene-column order",
+  "fingerprint_bits": 1024,
+  "n_genes": 978,
+  "n_train_signatures": 3099,
+  "n_reference_structures": 2496,
+  "query_splits": {
+    "val": {
+      "n_signatures": 360,
+      "n_structures": 312,
+      "n_tied_signatures": 22,
+      "n_similarity_one_signatures": 3
+    },
+    "test": {
+      "n_signatures": 365,
+      "n_structures": 312,
+      "n_tied_signatures": 12,
+      "n_similarity_one_signatures": 0
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "rdkit": "2026.09.3"
+  },
+  "input_sha256": {
+    "data/processed/X_train.npy": "f4c6b906bb15d2847b6c26227edd842fe79e33ebd4da0fe7457820352b3acf16",
+    "data/processed/Y_train.npy": "c415c1ab1295f9ea1725bc67faf3a270ae259fc522d53e08f09e370d73c23092",
+    "data/processed/samples_train.tsv": "38f3cdf942c000dccf1661bab44aee44422977c549e32e4af73460a0307ee57f",
+    "data/processed/X_val.npy": "3661dfbbbfad35b950a93d8ef604cab93944e5e7e3ebcf305976848c685b9af0",
+    "data/processed/Y_val.npy": "4ad963d6bb086d882efb493762f742d065ab7742bfbd88d9fc1c73cb82fd62b8",
+    "data/processed/samples_val.tsv": "312c5e099f9a6667f99f5f0f40a61bb5da3eff381f908db0154f36f69b4dbe4a",
+    "data/processed/X_test.npy": "f7991b0dbbd6d58ee8f77e632e7d7c52269cd5e39ccdf28ed7118465a46e1425",
+    "data/processed/Y_test.npy": "14e4eb250e15423ca1b73227d919df5d5d8f57fc60dca1c584fe191a7662cf27",
+    "data/processed/samples_test.tsv": "96e590c9ceca1dc8885dae2877870baf23c44522a545a947d940b7131426fdd2",
+    "data/processed/genes.tsv": "4773373870ac673e77eb9f061b32cb33199093058788299edf8a0d040bbc2fcb",
+    "results/metrics/test_metrics.csv": "73902d14ad7b46d269fe691bcb97e235e3cd77c259c95c77113d956e218fb612",
+    "results/metrics/test_top20_summary.csv": "13a3bad9344d0af926a363a4ee262b79e2cb80311e03ff3711e63e72fae2efc9",
+    "data/interim/mcf7_drug_structures.tsv": "e0ca3270c9f1298773152b27dc470a1425a37eca8e66ab4fdebb7e0edaa3c13a"
+  },
+  "source_sha256": {
+    "src/run_structure_nearest_neighbor.py": "c077e7f9ca1a88c38a1a5a29b4fa69e863b5ead058539d0340c9dd9d1477c611",
+    "src/structure_nearest_neighbor.py": "c75be0fc8e36235b7bea94d0f7eb7e7054f4c9cc5b93dea706a3f7948b9378bc",
+    "src/evaluation_metrics.py": "ed138e893f6a0ecd27c644fe3a3acd30693ffbb5dbf011cad3c8befa6d7c65a1"
+  }
+}

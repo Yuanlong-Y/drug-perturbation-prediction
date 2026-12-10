@@ -1,0 +1,106 @@
+{
+  "created_date": "2026-12-10",
+  "scope": "汇总已有实验，并用已选定的最佳参数补齐测试评价；未训练或调整模型设置",
+  "task": "GSE92742 Level 5；MCF7；24 h；10 µM；Morgan radius=2、1024位；预测978个landmark基因标准化响应分数",
+  "split": {
+    "group": "rdkit_smiles",
+    "seed": 42,
+    "train_signatures": 3099,
+    "val_signatures": 360,
+    "test_signatures": 365,
+    "train_structures": 2496,
+    "val_structures": 312,
+    "test_structures": 312
+  },
+  "definitions": {
+    "按签名平均MSE": "先对每条签名的978个基因计算MSE，再对签名取平均；验证集360条，测试集365条。验证集MSE均为不含L2惩罚、不含样本权重的普通MSE。",
+    "按药物平均MSE": "先对同一rdkit_smiles的签名MSE取平均，再对312种测试药物结构取平均。",
+    "Pearson和Spearman": "每条测试签名内，对978个基因计算相关系数，再对365条签名取平均。Zero的相关系数无定义。",
+    "Precision@20": "按响应绝对值选真实与预测各前20个基因，交集数除以20；先对同药物签名取平均，再对312种药物取平均。",
+    "强响应方向准确率": "在真实响应绝对值最大的20个基因中，比较预测与真实正负号；先对同药物签名取平均，再对312种药物取平均。",
+    "空白": "未测试、未计算、无定义或该训练信息不适用；请结合测试状态。MLP参数量只统计MLP版本。",
+    "L2测试精度": "现由已保存的lambda_0.001.pt完整复算；与用户截图1.533214在1e-6内一致。",
+    "原始MLP_MSE精度": "采用最近复核文件mlp_drug_weighted_test_mse_comparison.csv；与首次test_metrics.csv的差异小于1e-6。",
+    "实验用途": "固定数据划分下的探索性对照；模型设置按验证集选择。小网络未进行测试集评估。"
+  },
+  "sources_by_experiment": {
+    "Zero": [
+      "results/metrics/baseline_validation_metrics.csv",
+      "results/metrics/test_metrics_with_structure_nn.csv"
+    ],
+    "TrainMean": [
+      "results/metrics/baseline_validation_metrics.csv",
+      "results/metrics/test_metrics_with_structure_nn.csv",
+      "results/metrics/test_top20_with_structure_nn.csv",
+      "results/metrics/similarity_test_per_drug.csv"
+    ],
+    "Ridge": [
+      "results/metrics/ridge_alpha_search.csv",
+      "results/metrics/test_metrics_with_structure_nn.csv",
+      "results/metrics/test_top20_with_structure_nn.csv",
+      "results/metrics/similarity_test_per_drug.csv"
+    ],
+    "StructureNN": [
+      "results/metrics/structure_nn_metrics.csv",
+      "results/metrics/test_metrics_with_structure_nn.csv",
+      "results/metrics/test_top20_with_structure_nn.csv",
+      "results/metrics/similarity_test_per_drug.csv"
+    ],
+    "MLP_原始": [
+      "results/metrics/mlp_training_history.csv",
+      "results/metrics/mlp_drug_weighted_test_mse_comparison.csv",
+      "results/metrics/test_metrics_with_structure_nn.csv",
+      "results/metrics/test_top20_with_structure_nn.csv",
+      "results/metrics/similarity_test_per_drug.csv"
+    ],
+    "MLP_L2": [
+      "results/metrics/mlp_l2/validation_comparison.csv",
+      "results/metrics/mlp_variants_test_metrics.csv",
+      "results/metrics/mlp_variants_evaluation_manifest.json"
+    ],
+    "MLP_小网络": [
+      "results/metrics/mlp_small_training_history.csv"
+    ],
+    "MLP_药物等权": [
+      "results/metrics/mlp_drug_weighted_training_history.csv",
+      "results/metrics/mlp_drug_weighted_test_mse_comparison.csv",
+      "results/metrics/mlp_variants_test_metrics.csv",
+      "results/metrics/mlp_variants_evaluation_manifest.json"
+    ]
+  },
+  "L2_validation_candidates": [
+    {
+      "l2_strength": "0.0",
+      "best_epoch": "11",
+      "epochs_run": "21",
+      "val_MSE": "1.5313347339630128",
+      "model_path": "/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.pt",
+      "val_MSE_improvement": "0.0"
+    },
+    {
+      "l2_strength": "1e-05",
+      "best_epoch": "11",
+      "epochs_run": "21",
+      "val_MSE": "1.5456381585862902",
+      "model_path": "/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_1e-05.pt",
+      "val_MSE_improvement": "-0.014303424623277383"
+    },
+    {
+      "l2_strength": "0.0001",
+      "best_epoch": "19",
+      "epochs_run": "29",
+      "val_MSE": "1.5479078451792398",
+      "model_path": "/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.0001.pt",
+      "val_MSE_improvement": "-0.016573111216227066"
+    },
+    {
+      "l2_strength": "0.001",
+      "best_epoch": "48",
+      "epochs_run": "50",
+      "val_MSE": "1.5283012602064345",
+      "model_path": "/data2/home/yangyl/projects/drug-perturbation-prediction/results/models/mlp_l2/lambda_0.001.pt",
+      "val_MSE_improvement": "0.0030334737565782532"
+    }
+  ],
+  "updated_date": "2026-12-10"
+}

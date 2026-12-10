@@ -1,0 +1,19 @@
+# 项目环境版本快照
+# 记录日期：2026-12-10
+# 用途：记录已有环境；不是自动安装脚本或经过全新环境验证的依赖锁定文件。
+Python==3.12.16
+Platform=Linux x86_64
+Conda环境名=drug-perturb
+训练与本轮复算设备=CPU
+PyTorch计算线程数=2
+torch==2.6.0+cu124
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+rdkit==2026.9.3
+h5py==3.16.0
+ipykernel==7.4.0
+ipython==9.19.1
+joblib==1.6.0
